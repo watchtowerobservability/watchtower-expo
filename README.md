@@ -12,6 +12,9 @@ npx expo prebuild   # dev builds and EAS builds; Expo Go needs no native step
 
 Optional, picked up when installed: `expo-application`, `expo-constants`, `expo-device`, `expo-updates`, `expo-router`.
 
+TV builds (`EXPO_TV=1` with `@react-native-tvos/config-tv`) need no extra option: the plugin marks them and keeps `touchscreen` optional.
+`"watch": true` adds the Wear OS relay receiver on the phone. See `docs/product/sdk/react-native-tv.md` and `docs/product/sdk/watch-relay.md`.
+
 ## app.json
 
 ```json
@@ -21,7 +24,8 @@ Optional, picked up when installed: `expo-application`, `expo-constants`, `expo-
       ["@watchtowerobservability/expo", {
         "key": "wtp_...",
         "endpoint": "https://edge.example.com",
-        "uploadSourceMaps": { "api": "https://api.example.com", "project": "shop" }
+        "uploadSourceMaps": { "api": "https://api.example.com", "project": "shop" },
+        "uploadDsyms": true
       }]
     ]
   }
@@ -78,7 +82,8 @@ The update group id from `update.json` is the `dist`; `--expo-export` defaults t
 ```
 
 Set `WT_API_KEY` as an EAS secret. Native release builds already upload through the Gradle / Xcode hooks the plugin adds (set
-`uploadSourceMaps`); use the script for OTA updates.
+`uploadSourceMaps`), and with `uploadDsyms: true` an Xcode build phase uploads the iOS dSYMs of the same build (universal
+binaries split per architecture, no `wtctl` needed on the EAS worker); use the script for OTA updates.
 
 ## Expo Go limits
 
